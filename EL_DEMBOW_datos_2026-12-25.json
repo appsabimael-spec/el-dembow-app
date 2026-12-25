@@ -1,0 +1,190 @@
+{
+  "app": "EL DEMBOW BAR & DISCO",
+  "format": "dembow-backup-v1",
+  "downloadedAt": "2026-12-25T03:43:31.594Z",
+  "data": {
+    "products": [
+      {
+        "id": 1798168173394,
+        "name": "Disarono",
+        "price": 1600
+      },
+      {
+        "id": 1798168395648,
+        "name": "Blue Lagoon",
+        "price": 190
+      },
+      {
+        "id": 1798168414126,
+        "name": "Sex on the beach",
+        "price": 200
+      },
+      {
+        "id": 1798168436257,
+        "name": "Dembow",
+        "price": 200
+      },
+      {
+        "id": 1798168469679,
+        "name": "Loug Island",
+        "price": 200
+      },
+      {
+        "id": 1798168493726,
+        "name": "Jack daniel",
+        "price": 1800
+      },
+      {
+        "id": 1798168595494,
+        "name": "Coronas",
+        "price": 40
+      },
+      {
+        "id": 1798168603351,
+        "name": "Ultra",
+        "price": 45
+      },
+      {
+        "id": 1798168622916,
+        "name": "Salvavida",
+        "price": 40
+      },
+      {
+        "id": 1798168650813,
+        "name": "Bug ligth",
+        "price": 50
+      },
+      {
+        "id": 1798168665713,
+        "name": "Gatorade",
+        "price": 50
+      },
+      {
+        "id": 1798168712066,
+        "name": "Vino varefoot",
+        "price": 700
+      },
+      {
+        "id": 1798168722818,
+        "name": "Vino Diamon",
+        "price": 650
+      },
+      {
+        "id": 1798168736333,
+        "name": "Vino tinto",
+        "price": 600
+      },
+      {
+        "id": 1798168750422,
+        "name": "Vino blanco dilema",
+        "price": 600
+      },
+      {
+        "id": 1798168758538,
+        "name": "Cristalino",
+        "price": 2500
+      },
+      {
+        "id": 1798168775394,
+        "name": "Vino espuma",
+        "price": 350
+      },
+      {
+        "id": 1798168817482,
+        "name": "Agua",
+        "price": 20
+      },
+      {
+        "id": 1798168828838,
+        "name": "Refresco Fresca",
+        "price": 25
+      },
+      {
+        "id": 1798168835705,
+        "name": "Coca Lata",
+        "price": 25
+      },
+      {
+        "id": 1798168843646,
+        "name": "Chicharrones",
+        "price": 15
+      },
+      {
+        "id": 1798168851645,
+        "name": "Taqueritos",
+        "price": 15
+      },
+      {
+        "id": 1798168859861,
+        "name": "Bacardi",
+        "price": 500
+      },
+      {
+        "id": 1798168866518,
+        "name": "Ron plata",
+        "price": 300
+      },
+      {
+        "id": 1798168876329,
+        "name": "Ron premium",
+        "price": 450
+      },
+      {
+        "id": 1798168925830,
+        "name": "Alkas",
+        "price": 1
+      }
+    ],
+    "tables": [
+      {
+        "id": 1,
+        "name": "Mesa 1",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 2,
+        "name": "Mesa 2",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 3,
+        "name": "Mesa 3",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 4,
+        "name": "Mesa 4",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 5,
+        "name": "Mesa 5",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 6,
+        "name": "Mesa 6",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 7,
+        "name": "Mesa 7",
+        "customer": "",
+        "items": []
+      },
+      {
+        "id": 8,
+        "name": "Mesa 8",
+        "customer": "",
+        "items": []
+      }
+    ],
+    "sel": 8
+  }
+}
