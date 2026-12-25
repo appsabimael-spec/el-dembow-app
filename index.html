@@ -7,7 +7,8 @@
 <div><b>EL DEMBOW BAR & DISCO</b><div class="small">Módulo personal de mesero · Guardado local</div></div>
 </header><main>
 <nav><button id="nInv" onclick="tab('inv')">Inventario</button><button class="alt" id="nMes" onclick="tab('mes')">Mesas y pedidos</button><button class="alt" id="nCue" onclick="tab('cue')">Cuenta / imagen</button><button class="alt" id="nCaja" onclick="tab('caja')">Caja</button></nav>
-<button class="alt" id="downloadDataBtn" style="width:100%;margin:10px 0 14px" onclick="downloadData()">⬇ Descargar datos</button><p class="small muted" style="margin:-6px 0 12px">Descarga una copia de tu inventario y los pedidos de todas las mesas.</p>
+<button class="alt" id="downloadDataBtn" style="width:100%;margin:10px 0 14px" onclick="downloadData()">⬇ Descargar datos</button>
+<button class="alt" style="width:100%;margin:0 0 10px" onclick="document.getElementById('backupFile').click()">⬆ Cargar datos desde respaldo</button><input id="backupFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackupFile(this)"><p class="small muted">Selecciona el archivo EL_DEMBOW_datos_2026-12-25.json para recuperar tus productos y mesas.</p><p class="small muted" style="margin:-6px 0 12px">Descarga una copia de tu inventario y los pedidos de todas las mesas.</p>
 <div style="margin:10px 0 14px"><button class="green" style="width:100%;font-weight:bold" onclick="saveManual()">Guardar información</button><p id="saveStatus" class="small muted" style="text-align:center;margin:6px 0 0">Los cambios también se guardan automáticamente en este navegador.</p></div>
 <section id="inv">
 <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
@@ -32,6 +33,25 @@ function downloadData(){
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   alert('Copia de seguridad preparada. Busca el archivo EL_DEMBOW_datos en Descargas o en Archivos.');
  }catch(e){alert('No se pudieron descargar los datos. Inténtalo de nuevo desde el navegador.');}
+}
+function importBackupFile(input){
+ const file=input.files&&input.files[0]; if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{
+  const parsed=JSON.parse(String(reader.result||''));
+  const incoming=parsed&&parsed.data?parsed.data:parsed;
+  if(!incoming||!Array.isArray(incoming.products)||!Array.isArray(incoming.tables))throw new Error('El archivo no tiene el formato esperado.');
+  if(!confirm('Se cargarán '+incoming.products.length+' productos y '+incoming.tables.length+' mesas. Los pedidos y productos actuales serán reemplazados. ¿Continuar?')){input.value='';return;}
+  s.products=incoming.products.map(p=>({id:Number(p.id)||Date.now()+Math.random(),name:String(p.name||''),price:Number(p.price)||0}));
+  s.tables=incoming.tables.map((t,i)=>({id:Number(t.id)||i+1,name:String(t.name||('Mesa '+(i+1))),customer:String(t.customer||''),items:Array.isArray(t.items)?t.items:[]}));
+  if(!s.tables.length)s.tables=fresh().tables;
+  s.sel=Number(incoming.sel)||s.tables[0].id;
+  s.cash=s.cash||{active:null,history:[],sales:[]};
+  save(); renderInv(); renderMes(); fillTables(); renderCash();
+  alert('Datos cargados correctamente: '+s.products.length+' productos y '+s.tables.length+' mesas.');
+ }catch(err){alert('No se pudieron cargar los datos: '+err.message);}finally{input.value='';}};
+ reader.onerror=()=>alert('No se pudo leer el archivo. Inténtalo nuevamente.');
+ reader.readAsText(file);
 }
 function saveP(){let n=$('pn').value.trim(),v=Number($('pp').value);if(!n||$('pp').value===''||!Number.isFinite(v)||v<0)return alert('Ingresa producto y precio válido');if(edit!==null){let p=s.products.find(p=>p.id===edit);p.name=n;p.price=v}else s.products.push({id:Date.now(),name:n,price:v});cancelP();save();renderInv()}
 function cancelP(){edit=null;$('pn').value='';$('pp').value='';$('cancel').classList.add('hidden')}
@@ -82,5 +102,5 @@ async function downloadImg(){
   else alert('No se pudo abrir la cuenta. Permite ventanas emergentes en Safari e inténtalo de nuevo.');
  }
 }
-renderInv();renderMes();renderCash();
+if(!Array.isArray(s.products)||s.products.length===0){s.products=INITIAL_PRODUCTS.map(p=>({...p}));save()}if(!Array.isArray(s.tables)||!s.tables.length)s.tables=fresh().tables;s.cash=s.cash||{active:null,history:[],sales:[]};s.cash.history=s.cash.history||[];s.cash.sales=s.cash.sales||[];renderInv();renderMes();fillTables();renderCash();
 </script></main><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
